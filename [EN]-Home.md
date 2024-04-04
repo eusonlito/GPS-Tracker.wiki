@@ -17,6 +17,10 @@ Open source GPS device management platform developed using Laravel 11, PHP 8.2 a
 - MySQL 8.0.12 or higher
 - Redis
 
+### Demo
+
+You can test the demo version at https://tracker-demo.lito.com.es/
+
 ### Documentation
 
 * [Local Installation]([EN]-Local-Installation)
