@@ -1,2 +1,2 @@
-* [English](EN-Home)
-* [Castellano](ES-Inicio)
+* [English]([EN]-Home)
+* [Castellano]([ES]-Inicio)
