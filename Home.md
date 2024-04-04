@@ -1,1 +1,2 @@
-Welcome to the GPS-Tracker wiki!
+* [English](EN-Home)
+* [Castellano](ES-Inicio)
