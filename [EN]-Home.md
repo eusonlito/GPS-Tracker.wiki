@@ -27,4 +27,5 @@ You can test the demo version at https://tracker-demo.lito.com.es/
 * [Docker Installation]([EN]-Docker-Installation)
 * [Initial Configuration]([EN]-Initial-Configuration)
 * [Console Commands]([EN]-Console-Commands)
+* [API]([EN]-API)
 * [SMS Configuration to Sinotrack Devices]([EN]-SMS-Configuration-to-Sinotrack-Devices)
