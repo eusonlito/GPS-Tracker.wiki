@@ -6,63 +6,45 @@
 git clone https://github.com/eusonlito/GPS-Tracker.git
 ```
 
-3. Copia el fichero `.env.example` como `.env` y rellena las variables necesarias.
+3. Lanza la instalación
 
 ```bash
-cp .env.example .env
+./composer setup
 ```
 
-4. Realizamos la primera instalación (recuerda que siempre usando el binario de PHP 8.2 o superior).
+4. Edita el fichero `.env` y rellena las variables necesarias.
 
 ```bash
-./composer install --no-dev --optimize-autoloader --classmap-authoritative --ansi
+vi .env
 ```
 
-5. Generamos la clave de aplicación.
+5. Lanza el despliegue
 
 ```bash
-php artisan key:generate
+./composer deploy
 ```
 
-6. Regeneramos las cachés.
-
-```bash
-./composer artisan-cache
-```
-
-7. Lanzamos la migración inicial.
-
-```bash
-php artisan migrate --path=database/migrations
-```
-
-8. Lanzamos el seeder.
-
-```bash
-php artisan db:seed --class=Database\\Seeders\\Database
-```
-
-9. Generamos los GeoJSON para los Timezones.
+6. Generamos los GeoJSON para los Timezones.
 
 ```bash
 php artisan timezone:geojson
 ```
 
-10. Configuramos la tarea cron para el usuario relacionado con el proyecto:
+7. Configuramos la tarea cron para el usuario relacionado con el proyecto:
 
 ```
 * * * * * cd /var/www/tracker.domain.com && install -d storage/logs/artisan/$(date +"\%Y-\%m-\%d") && /usr/bin/php artisan schedule:run >> storage/logs/artisan/$(date +"\%Y-\%m-\%d")/schedule-run.log 2>&1
 ```
 
-11. Creamos el usuario principal.
+8. Creamos el usuario principal.
 
 ```bash
 php artisan user:create --email=user@domain.com --name=Admin --password=StrongPassword2 --enabled --admin
 ```
 
-12. Configuramos el `DocumentRoot` del servidor web para apuntar a `/var/www/project/public`.
+9. Configuramos el `DocumentRoot` del servidor web para apuntar a `/var/www/project/public`.
 
-13. Profit!
+10. Profit!
 
 ### Actualización
 
