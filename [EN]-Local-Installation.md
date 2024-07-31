@@ -3,7 +3,9 @@
 2. Clone the repository.
 
 ```bash
-git clone https://github.com/eusonlito/GPS-Tracker.git
+git clone https://github.com/eusonlito/GPS-Tracker.git tracker
+
+cd tracker
 ```
 
 3. Launch the setup
