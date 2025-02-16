@@ -1,3 +1,7 @@
+### Install
+
+All commands should be executed by the user who manages that project (usually www-data).
+
 1. Create the MySQL database.
 
 2. Clone the repository.
