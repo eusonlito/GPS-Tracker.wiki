@@ -24,33 +24,39 @@ cd tracker
 vi .env
 ```
 
-5. Launch the deploy
+5. Generate the Laravel Key
+
+```bash
+php artisan key:generate
+```
+
+6. Launch the deploy
 
 ```bash
 ./composer deploy
 ```
 
-6. Fill Timezones GeoJSON.
+7. Fill Timezones GeoJSON.
 
 ```bash
 php artisan timezone:geojson
 ```
 
-7. Configure the cron job for the user related to the project:
+8. Configure the cron job for the user related to the project:
 
 ```
 * * * * * cd /var/www/tracker.domain.com && install -d storage/logs/artisan/$(date +"\%Y/\%m/\%d") && /usr/bin/php artisan schedule:run >> storage/logs/artisan/$(date +"\%Y/\%m/\%d")/schedule-run.log 2>&1
 ```
 
-8. Create the main user.
+9. Create the main user.
 
 ```bash
 php artisan user:create --email=user@domain.com --name=Admin --password=StrongPassword2 --enabled --admin
 ```
 
-9. Configure the web server `DocumentRoot` to `/var/www/project/public`.
+10. Configure the web server `DocumentRoot` to `/var/www/project/public`.
 
-10. Profit!
+11. Profit!
 
 ### Upgrade
 
