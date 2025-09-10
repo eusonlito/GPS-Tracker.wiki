@@ -18,45 +18,85 @@ cd tracker
 ./composer setup
 ```
 
-4. Edit the `.env` file and fill in the necessary variables.
+4. Create the database and user
+
+```bash
+mysql
+
+CREATE DATABASE `gpstracker` character set UTF8mb4 collate utf8mb4_bin;
+CREATE USER 'gpstracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
+GRANT ALL PRIVILEGES ON gpstracker.* TO 'gpstracker'@'localhost';
+```
+
+5. Create the Apache config.
+
+```
+<VirtualHost *:80>
+        ServerName tracker.domain.com
+
+        Redirect permanent / https://tracker.domain.com/
+
+        ErrorLog /var/log/apache2/tracker.domain.com-error.log
+        CustomLog /var/log/apache2/tracker.domain.com-access.log combined
+</VirtualHost>
+
+<VirtualHost *:443> 
+        ServerName tracker.domain.com
+
+        DocumentRoot /var/www/tracker.domain.com/httpdocs/public
+
+        <FilesMatch \.php$>
+                SetHandler "proxy:unix:/var/run/php/php8.4-fpm.sock|fcgi://localhost"
+        </FilesMatch>
+
+        ErrorLog /var/log/apache2/tracker.domain.com-error.log
+        CustomLog /var/log/apache2/tracker.domain.com-access.log combined
+
+        SSLEngine on
+        SSLCertificateFile /etc/letsencrypt/live/tracker.domain.com/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/tracker.domain.com/privkey.pem
+</VirtualHost>
+```
+
+6. Edit the `.env` file and fill in the necessary variables.
 
 ```bash
 vi .env
 ```
 
-5. Generate the Laravel Key
+7. Generate the Laravel Key
 
 ```bash
 php artisan key:generate
 ```
 
-6. Launch the deploy
+8. Launch the deploy
 
 ```bash
 ./composer deploy
 ```
 
-7. Fill Timezones GeoJSON.
+9. Fill Timezones GeoJSON.
 
 ```bash
 php artisan timezone:geojson
 ```
 
-8. Configure the cron job for the user related to the project:
+10. Configure the cron job for the user related to the project:
 
 ```
 * * * * * cd /var/www/tracker.domain.com && install -d storage/logs/artisan/$(date +"\%Y/\%m/\%d") && /usr/bin/php artisan schedule:run >> storage/logs/artisan/$(date +"\%Y/\%m/\%d")/schedule-run.log 2>&1
 ```
 
-9. Create the main user.
+11. Create the main user.
 
 ```bash
 php artisan user:create --email=user@domain.com --name=Admin --password=StrongPassword2 --enabled --admin
 ```
 
-10. Configure the web server `DocumentRoot` to `/var/www/project/public`.
+12. Configure the web server `DocumentRoot` to `/var/www/project/public`.
 
-11. Profit!
+13. Profit!
 
 ### Upgrade
 
