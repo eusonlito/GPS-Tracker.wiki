@@ -4,6 +4,14 @@ All commands should be executed by the user who manages that project (usually ww
 
 1. Create the MySQL database.
 
+```bash
+mysql
+
+CREATE DATABASE `tracker` character set UTF8mb4 collate utf8mb4_bin;
+CREATE USER 'tracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
+GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
+```
+
 2. Clone the repository.
 
 ```bash
@@ -20,17 +28,7 @@ git clone https://github.com/eusonlito/GPS-Tracker.git .
 ./composer setup
 ```
 
-4. Create the database and user
-
-```bash
-mysql
-
-CREATE DATABASE `tracker` character set UTF8mb4 collate utf8mb4_bin;
-CREATE USER 'tracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
-GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
-```
-
-5. Create the Apache config.
+4. Create the Apache config.
 
 ```
 <VirtualHost *:80>
@@ -60,43 +58,43 @@ GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
 </VirtualHost>
 ```
 
-6. Edit the `.env` file and fill in the necessary variables.
+5. Edit the `.env` file and fill in the necessary variables.
 
 ```bash
 vi .env
 ```
 
-7. Generate the Laravel Key
+6. Generate the Laravel Key
 
 ```bash
 php artisan key:generate
 ```
 
-8. Launch the deploy
+7. Launch the deploy
 
 ```bash
 ./composer deploy
 ```
 
-9. Fill Timezones GeoJSON.
+8. Fill Timezones GeoJSON.
 
 ```bash
 php artisan timezone:geojson
 ```
 
-10. Configure the cron job for the user related to the project:
+9. Configure the cron job for the user related to the project:
 
 ```
 * * * * * cd /var/www/tracker.domain.com/httpdocs && install -d storage/logs/artisan/$(date +"\%Y/\%m/\%d") && /usr/bin/php artisan schedule:run >> storage/logs/artisan/$(date +"\%Y/\%m/\%d")/schedule-run.log 2>&1
 ```
 
-11. Create the main user.
+10. Create the main user.
 
 ```bash
 php artisan user:create --email=user@domain.com --name=Admin --password=StrongPassword2 --enabled --admin
 ```
 
-12. Profit!
+11. Profit!
 
 ### Upgrade
 
