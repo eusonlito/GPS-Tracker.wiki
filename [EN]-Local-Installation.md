@@ -13,7 +13,7 @@ GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
 2. Clone the repository.
 
 ```bash
-install -d /var/www/tracker.domain.com/httpdocs
+install -d /var/www/tracker.domain.com/{httpdocs,logs}
 
 cd /var/www/tracker.domain.com/httpdocs
 
@@ -30,24 +30,24 @@ git clone https://github.com/eusonlito/GPS-Tracker.git .
 
 ```
 <VirtualHost *:80>
-    ServerName example.com
-    ServerAlias www.example.com
+    ServerName tracker.domain.com
+    ServerAlias www.tracker.domain.com
 
-    Redirect permanent / https://example.com/
+    Redirect permanent / https://tracker.domain.com/
 
-    ErrorLog /var/www/example.com/logs/example.com-error.log
-    CustomLog /var/www/example.com/logs/example.com-access.log combined
+    ErrorLog /var/www/tracker.domain.com/logs/tracker.domain.com-error.log
+    CustomLog /var/www/tracker.domain.com/logs/tracker.domain.com-access.log combined
 </VirtualHost>
 
 <VirtualHost *:443>
     Protocols h2 http/1.1
 
-    ServerName example.com
-    ServerAlias www.example.com
+    ServerName tracker.domain.com
+    ServerAlias www.tracker.domain.com
 
-    DocumentRoot /var/www/example.com/httpdocs/public
+    DocumentRoot /var/www/tracker.domain.com/httpdocs/public
 
-    <Directory /var/www/example.com/httpdocs/public>
+    <Directory /var/www/tracker.domain.com/httpdocs/public>
         Options -Indexes +FollowSymLinks
         AllowOverride All
         Require all granted
@@ -66,12 +66,12 @@ git clone https://github.com/eusonlito/GPS-Tracker.git .
         Header set Cache-Control "public, max-age=31536000, immutable"
     </LocationMatch>
 
-    ErrorLog /var/www/example.com/logs/example.com-error.log
-    CustomLog /var/www/example.com/logs/example.com-access.log combined
+    ErrorLog /var/www/tracker.domain.com/logs/tracker.domain.com-error.log
+    CustomLog /var/www/tracker.domain.com/logs/tracker.domain.com-access.log combined
 
     SSLEngine on
-    SSLCertificateFile /etc/letsencrypt/live/example.com/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/example.com/privkey.pem
+    SSLCertificateFile /etc/letsencrypt/live/tracker.domain.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/tracker.domain.com/privkey.pem
 </VirtualHost>
 ```
 
