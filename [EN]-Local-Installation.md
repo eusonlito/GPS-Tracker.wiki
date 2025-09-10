@@ -5,8 +5,6 @@ All commands should be executed by the user who manages that project (usually ww
 1. Create the MySQL database.
 
 ```bash
-mysql
-
 CREATE DATABASE `tracker` character set UTF8mb4 collate utf8mb4_bin;
 CREATE USER 'tracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
 GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
