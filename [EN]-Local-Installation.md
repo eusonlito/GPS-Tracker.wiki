@@ -7,9 +7,11 @@ All commands should be executed by the user who manages that project (usually ww
 2. Clone the repository.
 
 ```bash
-git clone https://github.com/eusonlito/GPS-Tracker.git tracker
+install -d /var/www/tracker.domain.com/httpdocs
 
-cd tracker
+cd /var/www/tracker.domain.com/httpdocs
+
+git clone https://github.com/eusonlito/GPS-Tracker.git .
 ```
 
 3. Launch the setup
@@ -23,9 +25,9 @@ cd tracker
 ```bash
 mysql
 
-CREATE DATABASE `gpstracker` character set UTF8mb4 collate utf8mb4_bin;
-CREATE USER 'gpstracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
-GRANT ALL PRIVILEGES ON gpstracker.* TO 'gpstracker'@'localhost';
+CREATE DATABASE `tracker` character set UTF8mb4 collate utf8mb4_bin;
+CREATE USER 'tracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
+GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
 ```
 
 5. Create the Apache config.
@@ -85,7 +87,7 @@ php artisan timezone:geojson
 10. Configure the cron job for the user related to the project:
 
 ```
-* * * * * cd /var/www/tracker.domain.com && install -d storage/logs/artisan/$(date +"\%Y/\%m/\%d") && /usr/bin/php artisan schedule:run >> storage/logs/artisan/$(date +"\%Y/\%m/\%d")/schedule-run.log 2>&1
+* * * * * cd /var/www/tracker.domain.com/httpdocs && install -d storage/logs/artisan/$(date +"\%Y/\%m/\%d") && /usr/bin/php artisan schedule:run >> storage/logs/artisan/$(date +"\%Y/\%m/\%d")/schedule-run.log 2>&1
 ```
 
 11. Create the main user.
@@ -94,9 +96,7 @@ php artisan timezone:geojson
 php artisan user:create --email=user@domain.com --name=Admin --password=StrongPassword2 --enabled --admin
 ```
 
-12. Configure the web server `DocumentRoot` to `/var/www/project/public`.
-
-13. Profit!
+12. Profit!
 
 ### Upgrade
 
