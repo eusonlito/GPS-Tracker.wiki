@@ -30,29 +30,48 @@ git clone https://github.com/eusonlito/GPS-Tracker.git .
 
 ```
 <VirtualHost *:80>
-        ServerName tracker.domain.com
+    ServerName example.com
+    ServerAlias www.example.com
 
-        Redirect permanent / https://tracker.domain.com/
+    Redirect permanent / https://example.com/
 
-        ErrorLog /var/log/apache2/tracker.domain.com-error.log
-        CustomLog /var/log/apache2/tracker.domain.com-access.log combined
+    ErrorLog /var/www/example.com/logs/example.com-error.log
+    CustomLog /var/www/example.com/logs/example.com-access.log combined
 </VirtualHost>
 
-<VirtualHost *:443> 
-        ServerName tracker.domain.com
+<VirtualHost *:443>
+    Protocols h2 http/1.1
 
-        DocumentRoot /var/www/tracker.domain.com/httpdocs/public
+    ServerName example.com
+    ServerAlias www.example.com
 
-        <FilesMatch \.php$>
-                SetHandler "proxy:unix:/var/run/php/php8.4-fpm.sock|fcgi://localhost"
-        </FilesMatch>
+    DocumentRoot /var/www/example.com/httpdocs/public
 
-        ErrorLog /var/log/apache2/tracker.domain.com-error.log
-        CustomLog /var/log/apache2/tracker.domain.com-access.log combined
+    <Directory /var/www/example.com/httpdocs/public>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
 
-        SSLEngine on
-        SSLCertificateFile /etc/letsencrypt/live/tracker.domain.com/fullchain.pem
-        SSLCertificateKeyFile /etc/letsencrypt/live/tracker.domain.com/privkey.pem
+    <FilesMatch \.php$>
+        SetHandler "proxy:unix:/var/run/php/php8.4-fpm.sock|fcgi://localhost"
+    </FilesMatch>
+
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "no-referrer-when-downgrade"
+
+    <LocationMatch "\.(?:css|js|png|jpe?g|gif|webp|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </LocationMatch>
+
+    ErrorLog /var/www/example.com/logs/example.com-error.log
+    CustomLog /var/www/example.com/logs/example.com-access.log combined
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/example.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/example.com/privkey.pem
 </VirtualHost>
 ```
 
