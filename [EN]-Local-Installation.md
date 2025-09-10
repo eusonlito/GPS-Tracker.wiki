@@ -6,7 +6,7 @@ All commands should be executed by the user who manages that project (usually ww
 
 ```bash
 CREATE DATABASE `tracker` character set UTF8mb4 collate utf8mb4_bin;
-CREATE USER 'tracker'@'localhost' IDENTIFIED BY 'StrongPassword!';
+CREATE USER 'tracker'@'localhost' IDENTIFIED BY RANDOM PASSWORD;
 GRANT ALL PRIVILEGES ON tracker.* TO 'tracker'@'localhost';
 ```
 
