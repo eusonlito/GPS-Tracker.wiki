@@ -2,7 +2,7 @@
 
 All commands should be executed by the user who manages that project (usually www-data).
 
-1. Create the MySQL database. MySQL 8.0.12 or higher is required. MariaDB not supported.
+1. Create the database. MySQL 8.0.12 or higher is required. MariaDB not supported.
 
 ```bash
 CREATE DATABASE `tracker` character set UTF8mb4 collate utf8mb4_bin;
