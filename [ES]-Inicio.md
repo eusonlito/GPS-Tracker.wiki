@@ -1,6 +1,6 @@
-# GPS Tracker (Laravel 11 + PHP 8.2 + MySQL 8)
+# GPS Tracker (Laravel 13 + PHP 8.5 + MySQL 8)
 
-Plataforma de código abierto para la gestión para dispositivos GPS desarrollada utilizando Laravel 11, PHP 8.2 y MySQL 8. Esta solución integral de rastreo GPS está diseñada para ofrecer un rendimiento robusto y una interfaz de usuario intuitiva, adecuada tanto para usuarios individuales como para empresas que necesitan gestionar múltiples dispositivos de rastreo. Esta plataforma está pensada como una posible alternativa sencilla a [Traccar](https://github.com/traccar/traccar).
+Plataforma de código abierto para la gestión para dispositivos GPS desarrollada utilizando Laravel 13, PHP 8.5 y MySQL 8. Esta solución integral de rastreo GPS está diseñada para ofrecer un rendimiento robusto y una interfaz de usuario intuitiva, adecuada tanto para usuarios individuales como para empresas que necesitan gestionar múltiples dispositivos de rastreo. Esta plataforma está pensada como una posible alternativa sencilla a [Traccar](https://github.com/traccar/traccar).
 
 ### Dispositivos Soportados
 
